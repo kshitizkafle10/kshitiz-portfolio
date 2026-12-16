@@ -2,7 +2,118 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
-<SiteLayout title="About / CV | Kshitiz Kafle" description="The About / CV section is coming soon.">
-  <h1 class="text-4xl font-bold tracking-tight">About / CV</h1>
-  <p class="mt-4 leading-7 text-slate-300">The About / CV section is coming soon.</p>
+<SiteLayout
+  title="About / CV | Kshitiz Kafle"
+  description="Education, experience, projects, and skills of Kshitiz Kafle."
+>
+  <div class="mx-auto max-w-3xl space-y-12">
+    <section aria-labelledby="about-title">
+      <h1 id="about-title" class="text-4xl font-bold tracking-tight sm:text-5xl">
+        About / CV
+      </h1>
+      <p class="mt-6 max-w-prose text-lg leading-8 text-slate-300">
+        I’m Kshitiz, a London-based MSc Big Data &amp; Business Intelligence graduate from the
+        University of Greenwich (2023–2024), with a BSc (Hons) in Computing (2015–2019).
+      </p>
+    </section>
+
+    <section aria-labelledby="experience-heading">
+      <h2 id="experience-heading" class="text-2xl font-bold tracking-tight">Experience</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-6 leading-7 text-slate-300">
+        <li>Front End Developer at Namaste Nepal (Dec 2019–Apr 2020).</li>
+        <li>Three years of hospitality experience in the UK.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="text-2xl font-bold tracking-tight">Projects I’m building</h2>
+      <ul class="mt-4 list-disc space-y-3 pl-6 leading-7 text-slate-300">
+        <li>
+          <a
+            href="/work/hospitality-forecaster/"
+            class="rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          >
+            Hospitality demand &amp; staffing forecaster
+          </a>
+          — work in progress, using synthetic data.
+        </li>
+        <li>
+          <a
+            href="https://github.com/kshitizkafle10/End-to-End-MLOps-Insurance-Pricing-Pipeline"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          >
+            Insurance pricing MLOps project
+          </a>
+          — an end-to-end ML pipeline built with AI assistance.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading" class="text-2xl font-bold tracking-tight">Skills</h2>
+      <ul class="mt-4 flex flex-wrap gap-3">
+        <li class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200">
+          Python
+        </li>
+        <li class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200">
+          SQL
+        </li>
+        <li class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200">
+          pandas
+        </li>
+        <li class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200">
+          scikit-learn
+        </li>
+        <li class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200">
+          LightGBM
+        </li>
+        <li class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200">
+          Power BI
+        </li>
+        <li class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200">
+          Astro
+        </li>
+        <li class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-200">
+          Tailwind
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="outside-work-heading">
+      <h2 id="outside-work-heading" class="text-2xl font-bold tracking-tight">Outside of work</h2>
+      <p class="mt-4 max-w-prose leading-7 text-slate-300">
+        I’m into basketball and podcasts, and I watch more anime and shows than I probably should.
+        I’ve bought lots of books but don’t read them as often as I should. I’m also learning
+        Blender.
+      </p>
+    </section>
+
+    <section aria-labelledby="links-heading">
+      <h2 id="links-heading" class="text-2xl font-bold tracking-tight">Links</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+        <li>
+          <a
+            href="https://github.com/kshitizkafle10"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          >
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/kshitiz-kafle"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          >
+            LinkedIn
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
 </SiteLayout>
