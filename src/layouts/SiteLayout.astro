@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Work', href: '/work/' },
+  { label: 'Lab', href: '/lab/' },
+  { label: 'Thoughts', href: '/thoughts/' },
+  { label: 'Creative', href: '/creative/' },
+  { label: 'About / CV', href: '/about/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-slate-950 text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded-md focus-visible:bg-slate-950 focus-visible:px-4 focus-visible:py-2 focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+    >
+      Skip to content
+    </a>
+    <header class="border-b border-slate-800">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-6 md:flex-row md:items-center md:justify-between"
+      >
+        <a
+          href="/"
+          class="w-fit rounded-sm text-lg font-bold tracking-tight text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+        >
+          Kshitiz Kafle
+        </a>
+        <nav aria-label="Primary navigation">
+          <ul class="flex flex-wrap gap-x-4 gap-y-3">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={currentPath === item.href ? 'page' : undefined}
+                    class:list={[
+                      'inline-flex rounded-sm py-1 text-sm font-medium underline-offset-8 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300',
+                      currentPath === item.href
+                        ? 'text-cyan-300 underline decoration-2'
+                        : 'text-slate-300',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="mx-auto w-full max-w-6xl flex-1 px-6 py-24">
+      <slot />
+    </main>
+    <footer class="border-t border-slate-800">
+      <div class="mx-auto max-w-6xl px-6 py-6 text-sm text-slate-400">
+        <p>© {new Date().getFullYear()} Kshitiz Kafle</p>
+      </div>
+    </footer>
+  </body>
+</html>
