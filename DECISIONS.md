@@ -6,3 +6,5 @@
 - 2026-12-16: Navigation marks the current page with aria-current and a visible style; unfinished sections use honest placeholder pages. Future meaningful images need descriptive alt text; decorative images use empty alt text.
 - 2026-12-16: Homepage hero uses the approved London-based MSc wording, with responsive hiring/lab links, two factual project cards, and only the approved skills list.
 - 2026-12-16: External homepage GitHub links open in a new tab with noopener noreferrer.
+- 2026-12-16: The Work index links to the first forecaster case study, which is an MDX page wrapped directly in SiteLayout and styled with Tailwind utilities.
+- 2026-12-16: The forecaster case study labels all generated data and assumptions honestly; the insurance case study remains deferred.

@@ -5,3 +5,4 @@
 - Set up the private Astro project with Tailwind and MDX; initialized a local Git repository without publishing it.
 - Built a shared Astro layout with accessible navigation and reusable page content, plus simple placeholder routes for unfinished sections.
 - Built the Two Doors homepage with responsive links, honest project summaries, and a semantic skills list.
+- Added the Work index and the first MDX case study, documenting the synthetic-data assumptions, the generator correction, and the next validation steps.

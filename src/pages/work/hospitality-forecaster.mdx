@@ -1,0 +1,67 @@
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+<SiteLayout
+  title="Hospitality demand &amp; staffing forecaster | Kshitiz Kafle"
+  description="A work-in-progress case study using synthetic 2025 hospitality trading-hour data."
+>
+  <article
+    className="mx-auto max-w-3xl [&_h1]:mb-6 [&_h1]:text-4xl [&_h1]:font-bold [&_h1]:tracking-tight [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-semibold [&_p]:mt-4 [&_p]:max-w-prose [&_p]:leading-7 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_li]:pl-1"
+  >
+    <a
+      href="/work/"
+      className="inline-flex rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+    >
+      ← Back to Work
+    </a>
+
+# Hospitality demand &amp; staffing forecaster
+
+**Work in progress · Synthetic data only.** No real till data. The forecasting model does not exist
+yet; there are no results or accuracy numbers.
+
+## Problem
+
+Hospitality managers need to forecast hourly demand to plan staffing.
+
+## What I have built so far
+
+The synthetic generator targets 6,517 trading-hour slots in 2025. Its current output contains
+6,537 rows: 6,517 trading-hour rows plus 20 deliberately injected duplicates. The data also includes
+120 randomly missing cover values and 17 broken-till missing rows on 12 August 2025. The generator is
+public on GitHub. Sanity checks are next; the forecasting model does not exist yet.
+
+## Key assumptions
+
+These are generator assumptions, not findings from real till data:
+
+- Breakfast, lunch, and evening demand peaks.
+- Weekend demand is set at about twice weekday demand.
+- Weather, events, and payday effects influence the generated demand.
+
+## What I learned
+
+The first generator run included the closing hour as an extra hourly row. Review caught it because
+the broken-till day had 18 missing rows on a 17-trading-hour Tuesday, so I corrected it and reran.
+It taught me that generated data needs sanity checks against opening hours before it can support a
+forecast.
+
+## What comes next
+
+- Run sanity checks on the generated data.
+- Clean the data and store it in SQLite.
+- Compare a baseline with a first forecasting model.
+- Explore staffing recommendations.
+- Build a Streamlit dashboard.
+
+## Project link
+
+<a
+  href="https://github.com/kshitizkafle10/hospitality-forecaster"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-flex rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+>
+  View the project on GitHub
+</a>
+  </article>
+</SiteLayout>

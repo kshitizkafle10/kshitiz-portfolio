@@ -2,7 +2,57 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
-<SiteLayout title="Work | Kshitiz Kafle" description="The Work section is coming soon.">
-  <h1 class="text-4xl font-bold tracking-tight">Work</h1>
-  <p class="mt-4 leading-7 text-slate-300">The Work section is coming soon.</p>
+<SiteLayout title="Work | Kshitiz Kafle" description="Selected data and software projects.">
+  <div class="mx-auto max-w-5xl">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Work</h1>
+    <p class="mt-4 leading-7 text-slate-300">Selected data and software projects.</p>
+
+    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+      <article class="rounded-xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8">
+        <p class="text-sm font-semibold uppercase tracking-wide text-cyan-300">
+          Work in progress · Synthetic data only
+        </p>
+        <h2 class="mt-4 text-2xl font-semibold tracking-tight text-white">
+          Hospitality demand &amp; staffing forecaster
+        </h2>
+        <p class="mt-4 leading-7 text-slate-300">
+          No real till data; no forecasting model, results, or accuracy numbers yet.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+          <a
+            href="/work/hospitality-forecaster/"
+            class="rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          >
+            Read the case study
+          </a>
+          <a
+            href="https://github.com/kshitizkafle10/hospitality-forecaster"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          >
+            View the project on GitHub
+          </a>
+        </div>
+      </article>
+
+      <article class="rounded-xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8">
+        <h2 class="text-2xl font-semibold tracking-tight text-white">
+          Insurance pricing MLOps project
+        </h2>
+        <p class="mt-4 leading-7 text-slate-300">
+          An end-to-end machine-learning pipeline for insurance pricing, built with AI assistance.
+          Its case study will come in a later milestone.
+        </p>
+        <a
+          href="https://github.com/kshitizkafle10/End-to-End-MLOps-Insurance-Pricing-Pipeline"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+        >
+          View the project on GitHub
+        </a>
+      </article>
+    </div>
+  </div>
 </SiteLayout>
