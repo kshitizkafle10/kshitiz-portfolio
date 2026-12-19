@@ -7,3 +7,4 @@
 - Built the Two Doors homepage with responsive links, honest project summaries, and a semantic skills list.
 - Added the Work index and the first MDX case study, documenting the synthetic-data assumptions, the generator correction, and the next validation steps.
 - Replaced the About placeholder with approved background details, linked projects and profiles, and a semantic skills pill list; left the CV download out until the PDF is available.
+- Added Instagram links to Creative and About, keeping the social link on the curious/creative side rather than the hiring path.
