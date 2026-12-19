@@ -10,3 +10,4 @@
 - 2026-12-16: The forecaster case study labels all generated data and assumptions honestly; the insurance case study remains deferred.
 - 2026-12-16: The About page uses only approved education, experience, project, skills, and personal details; the CV download stays omitted until the real PDF is supplied.
 - 2026-12-19: Instagram belongs on the curious/creative side of the site, not in the hiring path.
+- 2026-12-19: The portfolio itself is listed on the Work page because its source code is public; the homepage stays focused on the two data projects.
