@@ -10,3 +10,4 @@
 - Added Instagram links to Creative and About, keeping the social link on the curious/creative side rather than the hiring path.
 - Listed the portfolio source on Work because the code is public, while keeping the homepage focused on the two data projects.
 - Added main tool labels to the Work project cards for quick scanning, while retaining the hospitality forecaster’s work-in-progress and synthetic-data warning.
+- Added SoundCloud to Creative as a learning-in-public hobby, keeping it off the hiring path.

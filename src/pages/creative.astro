@@ -2,10 +2,13 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
-<SiteLayout title="Creative | Kshitiz Kafle" description="Photos, edits and everyday stuff.">
+<SiteLayout
+  title="Creative | Kshitiz Kafle"
+  description="Photos, edits, music and everyday stuff."
+>
   <div class="mx-auto max-w-3xl">
     <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Creative</h1>
-    <p class="mt-4 leading-7 text-slate-300">Photos, edits and everyday stuff.</p>
+    <p class="mt-4 leading-7 text-slate-300">Photos, edits, music and everyday stuff.</p>
     <a
       href="https://www.instagram.com/litluffy_/"
       target="_blank"
@@ -13,6 +16,17 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       class="mt-8 inline-flex rounded-xl border border-cyan-800 bg-slate-900 px-6 py-5 font-semibold text-cyan-200 transition-colors hover:border-cyan-500 hover:bg-cyan-950/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
     >
       Instagram — @litluffy_
+    </a>
+    <a
+      href="https://soundcloud.com/litluffy"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-4 inline-flex flex-col items-start rounded-xl border border-cyan-800 bg-slate-900 px-6 py-5 font-semibold text-cyan-200 transition-colors hover:border-cyan-500 hover:bg-cyan-950/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+    >
+      <span>SoundCloud — litluffy</span>
+      <span class="mt-2 text-sm font-normal leading-6 text-slate-300">
+        Learning to make beats. One short first attempt for now.
+      </span>
     </a>
   </div>
 </SiteLayout>

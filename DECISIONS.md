@@ -12,3 +12,4 @@
 - 2026-12-19: Instagram belongs on the curious/creative side of the site, not in the hiring path.
 - 2026-12-19: The portfolio itself is listed on the Work page because its source code is public; the homepage stays focused on the two data projects.
 - 2026-12-19: Work cards show their main tools at the top for quick scanning; the hospitality card keeps its work-in-progress and synthetic-data warning.
+- 2026-12-20: SoundCloud appears on the Creative page as a learning-in-public hobby, not on the hiring path.
