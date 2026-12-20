@@ -13,3 +13,4 @@
 - 2026-12-19: The portfolio itself is listed on the Work page because its source code is public; the homepage stays focused on the two data projects.
 - 2026-12-19: Work cards show their main tools at the top for quick scanning; the hospitality card keeps its work-in-progress and synthetic-data warning.
 - 2026-12-20: SoundCloud appears on the Creative page as a learning-in-public hobby, not on the hiring path.
+- 2026-12-20: Creative cards use an equal responsive grid so they do not touch or size unevenly on desktop.
