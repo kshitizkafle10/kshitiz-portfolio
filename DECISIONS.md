@@ -15,3 +15,4 @@
 - 2026-12-20: SoundCloud appears on the Creative page as a learning-in-public hobby, not on the hiring path.
 - 2026-12-20: Creative cards use an equal responsive grid so they do not touch or size unevenly on desktop.
 - 2026-12-21: The insurance project links to its live Render demo from the homepage and Work cards, with a wake-up warning because free hosting sleeps when idle.
+- 2026-12-21: The insurance demo is hosted on a portfolio page with friendly and technical/API modes; requests send form data only to the Render prediction endpoint.

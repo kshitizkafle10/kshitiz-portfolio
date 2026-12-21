@@ -1,0 +1,415 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+
+const apiHome = 'https://end-to-end-mlops-insurance-pricing.onrender.com/';
+const apiEndpoint = `${apiHome}predict`;
+const githubUrl =
+  'https://github.com/kshitizkafle10/End-to-End-MLOps-Insurance-Pricing-Pipeline';
+
+const exampleFeatures = {
+  age: 37,
+  gender: 'Male',
+  marital_status: 'Married',
+  employment_status: 'Retired',
+  income: 49226,
+  region: 'Edinburgh',
+  postcode_risk_score: 0.8445902169908287,
+  car_make: 'Volkswagen',
+  car_model: 'ModelC',
+  car_year: 2008,
+  car_value: 20628,
+  mileage_per_year: 24050,
+  years_licensed: 20,
+  past_accidents: 1,
+  past_claims: 0,
+  speeding_violations: 1,
+  driving_record_score: 0.85,
+  previous_insurer: 'Aviva',
+  years_with_previous_insurer: 7,
+  previous_premium: 420.5828890698882,
+  coverage_type: 'Comprehensive',
+  no_claim_bonus: 0.1161631837943302,
+  loyalty_score: 0.2945609156777194,
+  web_visits_last_30_days: 2,
+  clicked_marketing_email: 0,
+};
+
+const fieldGroups = [
+  {
+    title: 'Driver',
+    fields: [
+      { key: 'age', label: 'Age', type: 'number' },
+      { key: 'gender', label: 'Gender', type: 'text' },
+      { key: 'marital_status', label: 'Marital status', type: 'text' },
+      { key: 'employment_status', label: 'Employment status', type: 'text' },
+      { key: 'income', label: 'Annual income', type: 'number' },
+      { key: 'region', label: 'Region', type: 'text' },
+      { key: 'postcode_risk_score', label: 'Postcode risk score', type: 'number' },
+    ],
+  },
+  {
+    title: 'Car',
+    fields: [
+      { key: 'car_make', label: 'Make', type: 'text' },
+      { key: 'car_model', label: 'Model', type: 'text' },
+      { key: 'car_year', label: 'Year', type: 'number' },
+      { key: 'car_value', label: 'Estimated value (£)', type: 'number' },
+      { key: 'mileage_per_year', label: 'Miles driven per year', type: 'number' },
+    ],
+  },
+  {
+    title: 'Driving history',
+    fields: [
+      { key: 'years_licensed', label: 'Years licensed', type: 'number' },
+      { key: 'past_accidents', label: 'Past accidents', type: 'number' },
+      { key: 'past_claims', label: 'Past claims', type: 'number' },
+      { key: 'speeding_violations', label: 'Speeding violations', type: 'number' },
+      { key: 'driving_record_score', label: 'Driving record score', type: 'number' },
+    ],
+  },
+  {
+    title: 'Previous insurance',
+    fields: [
+      { key: 'previous_insurer', label: 'Previous insurer', type: 'text' },
+      {
+        key: 'years_with_previous_insurer',
+        label: 'Years with previous insurer',
+        type: 'number',
+      },
+      { key: 'previous_premium', label: 'Previous premium (£)', type: 'number' },
+    ],
+  },
+  {
+    title: 'Coverage',
+    fields: [
+      { key: 'coverage_type', label: 'Coverage type', type: 'text' },
+      { key: 'no_claim_bonus', label: 'No-claim bonus', type: 'number' },
+      { key: 'loyalty_score', label: 'Loyalty score', type: 'number' },
+      {
+        key: 'web_visits_last_30_days',
+        label: 'Website visits in the last 30 days',
+        type: 'number',
+      },
+      { key: 'clicked_marketing_email', label: 'Clicked a marketing email?', type: 'boolean' },
+    ],
+  },
+];
+---
+
+<SiteLayout
+  title="Insurance Pricing Demo | Kshitiz Kafle"
+  description="Try an example insurance premium prediction from an end-to-end machine-learning pipeline."
+>
+  <div class="mx-auto max-w-4xl">
+    <a
+      href="/work/"
+      class="inline-flex rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+    >
+      ← Back to Work
+    </a>
+
+    <header class="mt-8">
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Insurance Pricing Demo</h1>
+      <p class="mt-4 max-w-3xl text-lg leading-8 text-slate-300">
+        Change the example details and get a predicted insurance premium from my end-to-end
+        machine-learning pipeline.
+      </p>
+      <p class="mt-5 rounded-lg border border-slate-800 bg-slate-900/70 p-4 text-sm leading-6 text-slate-400">
+        This demo page lives on my portfolio. When you request a prediction, the details are sent
+        to my FastAPI model API hosted on Render. Free hosting sleeps when idle, so the first result
+        may take a minute or more. You can also open the
+        <a
+          href={apiHome}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200"
+        >Render API</a>.
+      </p>
+    </header>
+
+    <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Demo modes">
+      <button
+        type="button"
+        id="demo-mode-button"
+        aria-pressed="true"
+        aria-controls="demo-mode-panel"
+        class="rounded-lg border border-cyan-400 bg-cyan-950/60 px-4 py-3 text-left font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+      >
+        Try the demo
+      </button>
+      <button
+        type="button"
+        id="technical-mode-button"
+        aria-pressed="false"
+        aria-controls="technical-mode-panel"
+        class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-left font-semibold text-slate-300 hover:border-slate-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+      >
+        Technical / API
+      </button>
+    </div>
+
+    <section id="demo-mode-panel" class="mt-6" aria-labelledby="demo-heading">
+      <h2 id="demo-heading" class="sr-only">Try the demo</h2>
+      <form id="premium-form" class="space-y-5">
+        {
+          fieldGroups.map((group) => (
+            <fieldset class="rounded-xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
+              <legend class="px-2 text-lg font-semibold text-white">{group.title}</legend>
+              <div class="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+                {group.fields.map((field) => (
+                  <div class="min-w-0">
+                    <label
+                      for={`field-${field.key}`}
+                      class="mb-1.5 block text-sm font-medium text-slate-200"
+                    >
+                      {field.label}
+                    </label>
+                    {field.type === 'boolean' ? (
+                      <select
+                        id={`field-${field.key}`}
+                        name={field.key}
+                        class="w-full min-w-0 rounded-md border border-slate-700 bg-slate-950 px-3 py-2.5 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                      >
+                        <option value="1" selected={exampleFeatures[field.key] === 1}>Yes</option>
+                        <option value="0" selected={exampleFeatures[field.key] === 0}>No</option>
+                      </select>
+                    ) : (
+                      <input
+                        id={`field-${field.key}`}
+                        name={field.key}
+                        type={field.type}
+                        inputmode={field.type === 'number' ? 'decimal' : undefined}
+                        step={field.type === 'number' ? 'any' : undefined}
+                        value={exampleFeatures[field.key]}
+                        data-value-type={field.type}
+                        required
+                        class="w-full min-w-0 rounded-md border border-slate-700 bg-slate-950 px-3 py-2.5 text-white placeholder:text-slate-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+
+        <div class="flex flex-col items-start gap-3">
+          <button
+            type="submit"
+            id="premium-submit"
+            class="rounded-lg bg-cyan-400 px-5 py-3 font-semibold text-slate-950 transition-colors hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 disabled:cursor-wait disabled:opacity-60"
+          >
+            Get predicted premium
+          </button>
+          <p id="premium-status" class="text-sm leading-6 text-slate-300" role="status" aria-live="polite"></p>
+          <p id="premium-result" class="text-2xl font-bold tracking-tight text-cyan-200" aria-live="polite"></p>
+          <p id="premium-error" class="text-sm leading-6 text-rose-300" role="alert"></p>
+          <p class="text-sm text-slate-400">Demo estimate only — not a real insurance quote.</p>
+        </div>
+      </form>
+    </section>
+
+    <section id="technical-mode-panel" class="mt-6" aria-labelledby="technical-heading" hidden>
+      <h2 id="technical-heading" class="text-2xl font-bold tracking-tight">Technical / API</h2>
+      <p class="mt-3 max-w-3xl leading-7 text-slate-300">
+        Send a POST request to <code class="rounded bg-slate-900 px-1.5 py-0.5 text-cyan-200">/predict</code>
+        with a JSON body containing a <code class="rounded bg-slate-900 px-1.5 py-0.5 text-cyan-200">features</code>
+        object. A successful response looks like <code class="rounded bg-slate-900 px-1.5 py-0.5 text-cyan-200">{"{ \"prediction\": 324.54 }"}</code>.
+      </p>
+      <form id="api-form" class="mt-5">
+        <label for="api-json" class="mb-2 block text-sm font-medium text-slate-200">
+          Request body (editable JSON)
+        </label>
+        <textarea
+          id="api-json"
+          rows="23"
+          spellcheck="false"
+          class="block w-full min-w-0 max-w-full rounded-lg border border-slate-700 bg-slate-900 p-4 font-mono text-sm leading-6 text-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+        >{JSON.stringify({ features: exampleFeatures }, null, 2)}</textarea>
+        <button
+          type="submit"
+          id="api-submit"
+          class="mt-4 rounded-lg bg-cyan-400 px-5 py-3 font-semibold text-slate-950 transition-colors hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 disabled:cursor-wait disabled:opacity-60"
+        >
+          Send request
+        </button>
+      </form>
+      <p id="api-status" class="mt-4 text-sm leading-6 text-slate-300" role="status" aria-live="polite"></p>
+      <p id="api-error" class="mt-2 text-sm leading-6 text-rose-300" role="alert"></p>
+      <pre
+        id="api-result"
+        class="mt-3 max-w-full overflow-x-auto rounded-lg border border-slate-800 bg-slate-900 p-4 text-sm leading-6 text-cyan-100"
+        aria-live="polite"
+      ></pre>
+
+      <h3 class="mt-8 text-lg font-semibold text-white">API resources</h3>
+      <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+        <li><a href={apiHome} target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200">Render API home</a></li>
+        <li><a href={`${apiHome}docs`} target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200">Swagger UI</a></li>
+        <li><a href={`${apiHome}health`} target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200">Health Check</a></li>
+        <li><a href={`${apiHome}openapi.json`} target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200">OpenAPI Schema</a></li>
+        <li><a href={githubUrl} target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200">Insurance GitHub repository</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const apiEndpoint =
+      'https://end-to-end-mlops-insurance-pricing.onrender.com/predict';
+    const demoButton = document.querySelector<HTMLButtonElement>('#demo-mode-button');
+    const technicalButton = document.querySelector<HTMLButtonElement>('#technical-mode-button');
+    const demoPanel = document.querySelector<HTMLElement>('#demo-mode-panel');
+    const technicalPanel = document.querySelector<HTMLElement>('#technical-mode-panel');
+    const premiumForm = document.querySelector<HTMLFormElement>('#premium-form');
+    const premiumSubmit = document.querySelector<HTMLButtonElement>('#premium-submit');
+    const premiumStatus = document.querySelector<HTMLElement>('#premium-status');
+    const premiumResult = document.querySelector<HTMLElement>('#premium-result');
+    const premiumError = document.querySelector<HTMLElement>('#premium-error');
+    const apiForm = document.querySelector<HTMLFormElement>('#api-form');
+    const apiSubmit = document.querySelector<HTMLButtonElement>('#api-submit');
+    const apiJson = document.querySelector<HTMLTextAreaElement>('#api-json');
+    const apiStatus = document.querySelector<HTMLElement>('#api-status');
+    const apiError = document.querySelector<HTMLElement>('#api-error');
+    const apiResult = document.querySelector<HTMLElement>('#api-result');
+
+    if (
+      !demoButton ||
+      !technicalButton ||
+      !demoPanel ||
+      !technicalPanel ||
+      !premiumForm ||
+      !premiumSubmit ||
+      !premiumStatus ||
+      !premiumResult ||
+      !premiumError ||
+      !apiForm ||
+      !apiSubmit ||
+      !apiJson ||
+      !apiStatus ||
+      !apiError ||
+      !apiResult
+    ) {
+      throw new Error('Insurance demo controls could not be initialized.');
+    }
+
+    const setMode = (mode: 'demo' | 'technical') => {
+      const demoSelected = mode === 'demo';
+      demoButton.setAttribute('aria-pressed', String(demoSelected));
+      technicalButton.setAttribute('aria-pressed', String(!demoSelected));
+      demoButton.classList.toggle('border-cyan-400', demoSelected);
+      demoButton.classList.toggle('bg-cyan-950/60', demoSelected);
+      demoButton.classList.toggle('text-white', demoSelected);
+      demoButton.classList.toggle('border-slate-700', !demoSelected);
+      demoButton.classList.toggle('bg-slate-900', !demoSelected);
+      demoButton.classList.toggle('text-slate-300', !demoSelected);
+      technicalButton.classList.toggle('border-cyan-400', !demoSelected);
+      technicalButton.classList.toggle('bg-cyan-950/60', !demoSelected);
+      technicalButton.classList.toggle('text-white', !demoSelected);
+      technicalButton.classList.toggle('border-slate-700', demoSelected);
+      technicalButton.classList.toggle('bg-slate-900', demoSelected);
+      technicalButton.classList.toggle('text-slate-300', demoSelected);
+      demoPanel.hidden = !demoSelected;
+      technicalPanel.hidden = demoSelected;
+    };
+
+    demoButton.addEventListener('click', () => setMode('demo'));
+    technicalButton.addEventListener('click', () => setMode('technical'));
+
+    premiumForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      premiumSubmit.disabled = true;
+      premiumStatus.textContent =
+        'Waking the model API and calculating your premium… This can take a minute or more on free hosting.';
+      premiumResult.textContent = '';
+      premiumError.textContent = '';
+
+      const features: Record<string, string | number> = {};
+      for (const [key, value] of new FormData(premiumForm).entries()) {
+        const input = premiumForm.elements.namedItem(key);
+        if (input instanceof HTMLInputElement && input.dataset.valueType === 'number') {
+          const numericValue = Number(value);
+          if (!Number.isFinite(numericValue)) {
+            premiumError.textContent = `Please enter a valid number for ${key.replaceAll('_', ' ')}.`;
+            premiumStatus.textContent = '';
+            premiumSubmit.disabled = false;
+            return;
+          }
+          features[key] = numericValue;
+        } else {
+          features[key] = input instanceof HTMLSelectElement ? Number(value) : String(value);
+        }
+      }
+
+      try {
+        const response = await fetch(apiEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ features }),
+        });
+        if (!response.ok) {
+          throw new Error(`The API returned HTTP ${response.status}.`);
+        }
+        const result: unknown = await response.json();
+        if (
+          typeof result !== 'object' ||
+          result === null ||
+          !('prediction' in result) ||
+          typeof result.prediction !== 'number' ||
+          !Number.isFinite(result.prediction)
+        ) {
+          throw new Error('The API response did not contain a valid prediction.');
+        }
+        premiumResult.textContent = `Predicted premium: £${result.prediction.toFixed(2)}`;
+        premiumStatus.textContent = '';
+      } catch {
+        premiumError.textContent =
+          'We could not get a prediction. The API may still be waking up or temporarily unavailable. Please try again in a moment.';
+        premiumStatus.textContent = '';
+      } finally {
+        premiumSubmit.disabled = false;
+      }
+    });
+
+    apiForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      apiSubmit.disabled = true;
+      apiStatus.textContent = 'Waking the model API and sending your request…';
+      apiError.textContent = '';
+      apiResult.textContent = '';
+
+      let requestBody: unknown;
+      try {
+        requestBody = JSON.parse(apiJson.value);
+      } catch {
+        apiError.textContent = 'Please check the request body: it is not valid JSON.';
+        apiStatus.textContent = '';
+        apiSubmit.disabled = false;
+        return;
+      }
+
+      try {
+        const response = await fetch(apiEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(requestBody),
+        });
+        const responseText = await response.text();
+        if (!response.ok) {
+          throw new Error(`The API returned HTTP ${response.status}.`);
+        }
+        try {
+          apiResult.textContent = JSON.stringify(JSON.parse(responseText), null, 2);
+        } catch {
+          apiResult.textContent = responseText;
+        }
+        apiStatus.textContent = 'Request complete.';
+      } catch {
+        apiError.textContent =
+          'The request failed. The API may still be waking up or temporarily unavailable. Please check the endpoint and try again.';
+        apiStatus.textContent = '';
+      } finally {
+        apiSubmit.disabled = false;
+      }
+    });
+  </script>
+</SiteLayout>

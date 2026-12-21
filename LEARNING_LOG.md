@@ -13,3 +13,4 @@
 - Added SoundCloud to Creative as a learning-in-public hobby, keeping it off the hiring path.
 - Changed Creative cards to an equal responsive grid so they stay separated and evenly sized on desktop.
 - Added the live Render demo to the insurance project’s homepage and Work cards, with a note that free hosting sleeps when idle.
+- 2026-12-21: Built a portfolio-hosted insurance pricing demo with a prefilled form, editable JSON API mode, responsive layout, and clear Render free-host wake-up messaging.
