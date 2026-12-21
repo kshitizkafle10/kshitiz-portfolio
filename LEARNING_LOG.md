@@ -15,3 +15,4 @@
 - Added the live Render demo to the insurance project’s homepage and Work cards, with a note that free hosting sleeps when idle.
 - 2026-12-21: Built a portfolio-hosted insurance pricing demo with a prefilled form, editable JSON API mode, responsive layout, and clear Render free-host wake-up messaging.
 - 2026-12-21: Promoted the insurance demo to the primary call to action on Home and Work, and added a matching link to About.
+- 2026-12-21: Lifted the homepage hero on mobile and desktop, brought Featured projects closer, and widened the desktop hero description container so its sentence fits on one line.
