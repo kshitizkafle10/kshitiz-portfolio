@@ -100,7 +100,7 @@ const fieldGroups = [
   title="Insurance Pricing Demo | Kshitiz Kafle"
   description="Try an example insurance premium prediction from an end-to-end machine-learning pipeline."
 >
-  <div class="mx-auto max-w-4xl">
+  <div class="mx-auto -mt-12 max-w-4xl">
     <a
       href="/work/"
       class="inline-flex rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
@@ -108,12 +108,8 @@ const fieldGroups = [
       ← Back to Work
     </a>
 
-    <header class="mt-8">
+    <header class="mt-6">
       <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Insurance Pricing Demo</h1>
-      <p class="mt-4 max-w-3xl text-lg leading-8 text-slate-300">
-        Change the example details and get a predicted insurance premium from my end-to-end
-        machine-learning pipeline.
-      </p>
       <div class="mt-5 rounded-xl border border-slate-800 bg-slate-900/70 p-3">
         <div
           role="tablist"
@@ -128,7 +124,7 @@ const fieldGroups = [
             aria-controls="explanation-panel-what"
             tabindex="0"
             data-explanation-tab
-            class="rounded-md border border-cyan-400 bg-cyan-950/60 px-0.5 py-1 text-xs font-medium text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            class="rounded-md border border-cyan-400 bg-cyan-950/60 px-3 py-1.5 text-sm font-medium text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
           >
             What it does
           </button>
@@ -140,7 +136,7 @@ const fieldGroups = [
             aria-controls="explanation-panel-why"
             tabindex="-1"
             data-explanation-tab
-            class="rounded-md border border-slate-700 bg-slate-950/60 px-0.5 py-1 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            class="rounded-md border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-sm font-medium text-slate-300 hover:border-slate-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
           >
             Why I built it
           </button>
@@ -152,7 +148,7 @@ const fieldGroups = [
             aria-controls="explanation-panel-training"
             tabindex="-1"
             data-explanation-tab
-            class="rounded-md border border-slate-700 bg-slate-950/60 px-0.5 py-1 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            class="rounded-md border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-sm font-medium text-slate-300 hover:border-slate-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
           >
             How it was trained
           </button>
@@ -196,6 +192,15 @@ const fieldGroups = [
           synthetic-data demo, not a real quote.
         </div>
       </div>
+      <section class="mt-4 rounded-xl border border-cyan-800/70 bg-cyan-950/30 p-4 sm:p-5">
+        <h2 class="text-sm font-semibold text-cyan-100">Not just a trained model</h2>
+        <p class="mt-1 text-sm leading-6 text-slate-300">
+          This is a complete end-to-end demo pricing system, built around the same core workflow an
+          insurer would use. Experiments and the champion model are tracked in MLflow, predictions
+          are served through FastAPI, the API is deployed with Docker, and prediction data can be
+          checked for drift with Evidently.
+        </p>
+      </section>
       <p class="mt-5 rounded-lg border border-slate-800 bg-slate-900/70 p-4 text-sm leading-6 text-slate-400">
         This demo page lives on my portfolio. When you request a prediction, the details are sent
         to my FastAPI model API hosted on Render. Free hosting sleeps when idle, so the first result
@@ -206,6 +211,10 @@ const fieldGroups = [
           rel="noopener noreferrer"
           class="font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200"
         >Render API</a>.
+      </p>
+      <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
+        Change the example details and get a predicted insurance premium from my end-to-end
+        machine-learning pipeline.
       </p>
     </header>
 
