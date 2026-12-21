@@ -12,3 +12,4 @@
 - Added main tool labels to the Work project cards for quick scanning, while retaining the hospitality forecaster’s work-in-progress and synthetic-data warning.
 - Added SoundCloud to Creative as a learning-in-public hobby, keeping it off the hiring path.
 - Changed Creative cards to an equal responsive grid so they stay separated and evenly sized on desktop.
+- Added the live Render demo to the insurance project’s homepage and Work cards, with a note that free hosting sleeps when idle.
