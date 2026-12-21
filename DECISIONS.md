@@ -18,3 +18,4 @@
 - 2026-12-21: The insurance demo is hosted on a portfolio page with friendly and technical/API modes; requests send form data only to the Render prediction endpoint.
 - 2026-12-21: The portfolio promotes the insurance demo with filled cyan calls to action on Home, Work, and About while keeping GitHub links secondary.
 - 2026-12-21: The homepage hero is lifted equally on mobile and desktop, Featured projects is brought closer, and the desktop hero description is widened to fit on one line.
+- 2026-12-21: The insurance demo uses three compact explanation tabs to clarify its purpose, motivation, and model training without congesting the page.

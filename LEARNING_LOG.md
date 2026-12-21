@@ -16,3 +16,4 @@
 - 2026-12-21: Built a portfolio-hosted insurance pricing demo with a prefilled form, editable JSON API mode, responsive layout, and clear Render free-host wake-up messaging.
 - 2026-12-21: Promoted the insurance demo to the primary call to action on Home and Work, and added a matching link to About.
 - 2026-12-21: Lifted the homepage hero on mobile and desktop, brought Featured projects closer, and widened the desktop hero description container so its sentence fits on one line.
+- 2026-12-21: Added compact explanation tabs to the insurance demo so visitors can understand what it does, why it was built, and how the model was trained without making the page congested.

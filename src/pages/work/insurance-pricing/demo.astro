@@ -114,6 +114,88 @@ const fieldGroups = [
         Change the example details and get a predicted insurance premium from my end-to-end
         machine-learning pipeline.
       </p>
+      <div class="mt-5 rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+        <div
+          role="tablist"
+          aria-label="Project explanation"
+          class="flex flex-wrap gap-1"
+        >
+          <button
+            type="button"
+            id="explanation-tab-what"
+            role="tab"
+            aria-selected="true"
+            aria-controls="explanation-panel-what"
+            tabindex="0"
+            data-explanation-tab
+            class="rounded-md border border-cyan-400 bg-cyan-950/60 px-0.5 py-1 text-xs font-medium text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          >
+            What it does
+          </button>
+          <button
+            type="button"
+            id="explanation-tab-why"
+            role="tab"
+            aria-selected="false"
+            aria-controls="explanation-panel-why"
+            tabindex="-1"
+            data-explanation-tab
+            class="rounded-md border border-slate-700 bg-slate-950/60 px-0.5 py-1 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          >
+            Why I built it
+          </button>
+          <button
+            type="button"
+            id="explanation-tab-training"
+            role="tab"
+            aria-selected="false"
+            aria-controls="explanation-panel-training"
+            tabindex="-1"
+            data-explanation-tab
+            class="rounded-md border border-slate-700 bg-slate-950/60 px-0.5 py-1 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          >
+            How it was trained
+          </button>
+        </div>
+        <div
+          id="explanation-panel-what"
+          role="tabpanel"
+          aria-labelledby="explanation-tab-what"
+          tabindex="0"
+          class="mt-2 text-sm leading-5 text-slate-300"
+        >
+          It estimates an insurance premium from driver, car, driving-history and coverage details.
+          Change the example values and the trained model returns a predicted premium.
+        </div>
+        <div
+          id="explanation-panel-why"
+          role="tabpanel"
+          aria-labelledby="explanation-tab-why"
+          tabindex="0"
+          class="mt-2 text-sm leading-5 text-slate-300"
+          hidden
+        >
+          I wanted to learn the complete machine-learning lifecycle beyond a notebook: training
+          models, tracking experiments, registering the best model, serving it through an API and
+          monitoring predictions for drift. I built it with AI assistance and integrated, tested
+          and deployed it end to end.
+        </div>
+        <div
+          id="explanation-panel-training"
+          role="tabpanel"
+          aria-labelledby="explanation-tab-training"
+          tabindex="0"
+          class="mt-2 text-sm leading-5 text-slate-300"
+          hidden
+        >
+          I split a synthetic UK insurance dataset 80/20, one-hot encoded categorical fields and
+          compared Ridge, LightGBM and XGBoost. I tuned LightGBM because it learns non-linear
+          patterns and interactions in tabular data, such as how age, accidents, mileage and car
+          value affect premiums together. The champion model recorded MAE £28.15 and R² 0.9733 on
+          held-out test data, which is why its predictions look realistic. It remains a
+          synthetic-data demo, not a real quote.
+        </div>
+      </div>
       <p class="mt-5 rounded-lg border border-slate-800 bg-slate-900/70 p-4 text-sm leading-6 text-slate-400">
         This demo page lives on my portfolio. When you request a prediction, the details are sent
         to my FastAPI model API hosted on Render. Free hosting sleeps when idle, so the first result
@@ -271,6 +353,12 @@ const fieldGroups = [
     const apiStatus = document.querySelector<HTMLElement>('#api-status');
     const apiError = document.querySelector<HTMLElement>('#api-error');
     const apiResult = document.querySelector<HTMLElement>('#api-result');
+    const explanationTabs = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[role="tab"][data-explanation-tab]'),
+    );
+    const explanationPanels = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="tabpanel"]'),
+    );
 
     if (
       !demoButton ||
@@ -291,6 +379,59 @@ const fieldGroups = [
     ) {
       throw new Error('Insurance demo controls could not be initialized.');
     }
+
+    if (explanationTabs.length !== 3 || explanationPanels.length !== 3) {
+      throw new Error('Insurance project explanation tabs could not be initialized.');
+    }
+
+    const setExplanationTab = (selectedTab: HTMLButtonElement, moveFocus = false) => {
+      const selectedPanelId = selectedTab.getAttribute('aria-controls');
+      if (!selectedPanelId || !explanationPanels.some((panel) => panel.id === selectedPanelId)) {
+        throw new Error('The selected explanation tab has no matching panel.');
+      }
+
+      explanationTabs.forEach((tab) => {
+        const selected = tab === selectedTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        tab.classList.toggle('border-cyan-400', selected);
+        tab.classList.toggle('bg-cyan-950/60', selected);
+        tab.classList.toggle('text-cyan-100', selected);
+        tab.classList.toggle('border-slate-700', !selected);
+        tab.classList.toggle('bg-slate-950/60', !selected);
+        tab.classList.toggle('text-slate-300', !selected);
+      });
+
+      explanationPanels.forEach((panel) => {
+        panel.hidden = panel.id !== selectedPanelId;
+      });
+
+      if (moveFocus) {
+        selectedTab.focus();
+      }
+    };
+
+    explanationTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => setExplanationTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        let nextIndex: number | undefined;
+        if (event.key === 'ArrowRight') {
+          nextIndex = (index + 1) % explanationTabs.length;
+        } else if (event.key === 'ArrowLeft') {
+          nextIndex = (index - 1 + explanationTabs.length) % explanationTabs.length;
+        } else if (event.key === 'Home') {
+          nextIndex = 0;
+        } else if (event.key === 'End') {
+          nextIndex = explanationTabs.length - 1;
+        }
+
+        const nextTab = nextIndex === undefined ? undefined : explanationTabs[nextIndex];
+        if (nextTab) {
+          event.preventDefault();
+          setExplanationTab(nextTab, true);
+        }
+      });
+    });
 
     const setMode = (mode: 'demo' | 'technical') => {
       const demoSelected = mode === 'demo';
