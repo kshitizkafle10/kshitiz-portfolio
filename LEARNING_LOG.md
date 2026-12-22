@@ -24,3 +24,5 @@
 - 2026-12-22: Polished the minimal structure by removing the brand link, right-aligning Home/About navigation, linking project back buttons to Home Projects, making About’s H1 screen-reader-only, reducing the Home name heading, and directing the insurance card copy to its demo.
 - 2026-12-22: Matched the Home name heading size to Projects, aligned the hospitality case-study wrapper with the demo’s Back to Projects link, and retained the compact About page and Home/About-only navigation.
 - 2026-12-22: Added a compact Currently learning section on About for the LinkedIn Learning Analytics Engineering for AI course, including its raw, staging and mart layers; kept dbt out of Skills while it is still being learned.
+- 2026-12-22: Moved the Currently learning section to Home below the introduction and above Projects; retained the course link and raw, staging and mart wording without listing dbt as a skill or implying course completion.
+- 2026-12-22: Moved Currently learning to the bottom of Home, after the Projects list.

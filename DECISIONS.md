@@ -26,3 +26,5 @@
 - 2026-12-22: Minimal-structure polish removed the top-left brand, right-aligned Home/About navigation, linked project back buttons to Home Projects, made About’s H1 screen-reader-only, reduced the Home name heading, and pointed the insurance card copy to its demo.
 - 2026-12-22: Final minimal-layout polish matched the Home name heading to the Projects heading and aligned the hospitality case-study back link with the insurance demo; preserved the Home/About navigation and compact About content.
 - 2026-12-22: Added a compact Currently learning section between Experience and Skills on About, with a LinkedIn Learning course link; dbt remains out of the Skills pills until learning is complete.
+- 2026-12-22: Moved the compact Currently learning section from About to the Home introduction, ahead of Projects, while keeping its LinkedIn Learning course link and leaving dbt out of Skills.
+- 2026-12-22: Placed Currently learning at the bottom of Home, after the Projects list.
