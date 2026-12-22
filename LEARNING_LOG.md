@@ -23,3 +23,4 @@
 - 2026-12-22: Removed the redundant top-left name link and renamed About / CV to About.
 - 2026-12-22: Polished the minimal structure by removing the brand link, right-aligning Home/About navigation, linking project back buttons to Home Projects, making About’s H1 screen-reader-only, reducing the Home name heading, and directing the insurance card copy to its demo.
 - 2026-12-22: Matched the Home name heading size to Projects, aligned the hospitality case-study wrapper with the demo’s Back to Projects link, and retained the compact About page and Home/About-only navigation.
+- 2026-12-22: Added a compact Currently learning section on About for the LinkedIn Learning Analytics Engineering for AI course, including its raw, staging and mart layers; kept dbt out of Skills while it is still being learned.
