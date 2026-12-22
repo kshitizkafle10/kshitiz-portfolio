@@ -34,14 +34,8 @@ const navItems = [
     </a>
     <header class="border-b border-slate-800">
       <div
-        class="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-6 md:flex-row md:items-center md:justify-between"
+        class="mx-auto flex max-w-6xl justify-end px-6 py-6"
       >
-        <a
-          href="/"
-          class="w-fit rounded-sm text-lg font-bold tracking-tight text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-        >
-          Kshitiz Kafle
-        </a>
         <nav aria-label="Primary navigation">
           <ul class="flex flex-wrap gap-x-4 gap-y-3">
             {
@@ -66,7 +60,7 @@ const navItems = [
         </nav>
       </div>
     </header>
-    <main id="main-content" class="mx-auto w-full max-w-6xl flex-1 px-6 py-24">
+    <main id="main-content" class="mx-auto w-full max-w-6xl flex-1 px-6 pb-16 pt-4">
       <slot />
     </main>
     <footer class="border-t border-slate-800">

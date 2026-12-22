@@ -22,3 +22,6 @@
 - 2026-12-21: The insurance demo page is lifted, its intro follows the Render note, and the explanation tabs have increased padding.
 - 2026-12-22: Navigation simplified to Home and About; Two Doors removed; Work cards moved to Home under Projects; About Projects removed as redundant; Gmail added for employer contact; existing demo and case-study routes remain reachable; Render-note spacing fixed.
 - 2026-12-22: Home Skills removed for a more minimal homepage; About Skills updated to twelve data/project tools; Astro and Tailwind remain shown on the portfolio card.
+- 2026-12-22: Removed the redundant top-left name link and renamed About / CV to About.
+- 2026-12-22: Minimal-structure polish removed the top-left brand, right-aligned Home/About navigation, linked project back buttons to Home Projects, made About’s H1 screen-reader-only, reduced the Home name heading, and pointed the insurance card copy to its demo.
+- 2026-12-22: Final minimal-layout polish matched the Home name heading to the Projects heading and aligned the hospitality case-study back link with the insurance demo; preserved the Home/About navigation and compact About content.
