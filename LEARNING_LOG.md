@@ -18,3 +18,4 @@
 - 2026-12-21: Lifted the homepage hero on mobile and desktop, brought Featured projects closer, and widened the desktop hero description container so its sentence fits on one line.
 - 2026-12-21: Added compact explanation tabs to the insurance demo so visitors can understand what it does, why it was built, and how the model was trained without making the page congested.
 - 2026-12-21: Lifted the insurance demo page, moved its intro after the Render note, and increased the explanation tabs’ padding.
+- 2026-12-22: Simplified navigation to Home and About, removed Two Doors, moved Work project cards to Home under Projects, removed redundant About Projects, added Gmail for employer contact, preserved demo and case-study routes, and fixed Render-note spacing.
