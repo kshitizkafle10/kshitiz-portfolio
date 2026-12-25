@@ -26,3 +26,5 @@
 - 2026-12-22: Added a compact Currently learning section on About for the LinkedIn Learning Analytics Engineering for AI course, including its raw, staging and mart layers; kept dbt out of Skills while it is still being learned.
 - 2026-12-22: Moved the Currently learning section to Home below the introduction and above Projects; retained the course link and raw, staging and mart wording without listing dbt as a skill or implying course completion.
 - 2026-12-22: Moved Currently learning to the bottom of Home, after the Projects list.
+- 2026-12-25: Updated website project wording to describe projects without AI-assistance claims, added Muse to the forecaster tools and About Skills, and retained Currently learning on Home.
+- 2026-12-25: Replaced Muse with GitHub co-pilot in the forecaster tools and About Skills.

@@ -28,3 +28,5 @@
 - 2026-12-22: Added a compact Currently learning section between Experience and Skills on About, with a LinkedIn Learning course link; dbt remains out of the Skills pills until learning is complete.
 - 2026-12-22: Moved the compact Currently learning section from About to the Home introduction, ahead of Projects, while keeping its LinkedIn Learning course link and leaving dbt out of Skills.
 - 2026-12-22: Placed Currently learning at the bottom of Home, after the Projects list.
+- 2026-12-25: Removed AI-assistance wording from project descriptions and added Muse to the forecaster label and About Skills.
+- 2026-12-25: Replaced Muse with GitHub co-pilot in the forecaster label and About Skills.
