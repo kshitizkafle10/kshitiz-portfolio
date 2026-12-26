@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
+    "@tensorflow/tfjs": "^4.22.0",
     "astro": "^7.5.2"
   },
   "devDependencies": {

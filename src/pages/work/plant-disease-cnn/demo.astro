@@ -1,0 +1,407 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+
+const samples = [
+  {
+    label: 'Try Early Blight sample',
+    name: 'Early Blight',
+    src: '/images/plant-disease-cnn/sample-early-blight.jpg',
+    alt: 'Tomato leaf sample showing Early Blight.',
+  },
+  {
+    label: 'Try Late Blight sample',
+    name: 'Late Blight',
+    src: '/images/plant-disease-cnn/sample-late-blight.jpg',
+    alt: 'Tomato leaf sample showing Late Blight.',
+  },
+  {
+    label: 'Try Healthy sample',
+    name: 'Healthy',
+    src: '/images/plant-disease-cnn/sample-healthy.jpg',
+    alt: 'Healthy tomato leaf sample.',
+  },
+];
+
+const classes = ['Early Blight', 'Late Blight', 'Healthy'];
+---
+
+<SiteLayout
+  title="Plant Disease CNN Demo | Kshitiz Kafle"
+  description="Upload a tomato-leaf photo and run my trained CNN directly in your browser to classify Early Blight, Late Blight or Healthy."
+>
+  <article class="mx-auto max-w-4xl">
+    <a
+      href="/#projects-heading"
+      class="inline-flex rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+    >
+      ← Back to Projects
+    </a>
+
+    <header class="mt-6">
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Plant Disease CNN Demo</h1>
+      <p class="mt-5 max-w-prose leading-7 text-slate-300">
+        Upload a tomato-leaf photo and my trained convolutional neural network will classify it as
+        Early Blight, Late Blight or Healthy.
+      </p>
+      <p class="mt-3 max-w-prose text-sm leading-6 text-slate-400">
+        The converted TensorFlow.js model runs entirely in your browser. Your photo is resized
+        locally to 256 × 256 and is not uploaded to a server.
+      </p>
+    </header>
+
+    <section
+      aria-labelledby="demo-heading"
+      class="mt-8 rounded-xl border border-slate-800 bg-slate-900/70 p-4 sm:p-6"
+    >
+      <h2 id="demo-heading" class="text-2xl font-semibold tracking-tight">Try the demo</h2>
+      <div class="mt-5 grid gap-6 md:grid-cols-2">
+        <div class="min-w-0">
+          <label for="leaf-file" class="block text-sm font-medium text-slate-200">
+            Choose a tomato-leaf photo
+          </label>
+          <input
+            id="leaf-file"
+            type="file"
+            accept="image/*"
+            class="mt-2 block w-full min-w-0 rounded-md border border-slate-700 bg-slate-950 p-2 text-sm text-slate-200 file:mr-3 file:rounded-md file:border-0 file:bg-cyan-300 file:px-3 file:py-2 file:font-semibold file:text-slate-950 hover:file:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          />
+          <div class="mt-4 flex min-h-40 items-center justify-center rounded-lg border border-dashed border-slate-700 bg-slate-950/70 p-2">
+            <p id="preview-empty" class="text-sm text-slate-400">Your selected leaf photo will appear here.</p>
+            <img id="leaf-preview" class="hidden max-h-80 max-w-full rounded-md object-contain" alt="" />
+          </div>
+          <button
+            id="classify-button"
+            type="button"
+            disabled
+            class="mt-4 inline-flex rounded-md bg-cyan-300 px-4 py-2 text-base font-semibold text-slate-950 no-underline transition-colors hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Classify leaf
+          </button>
+          <p id="demo-status" class="mt-3 text-sm text-slate-300" role="status" aria-live="polite">
+            Loading model…
+          </p>
+          <canvas id="preprocess-canvas" width="256" height="256" class="hidden" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="min-w-0">
+          <h3 class="text-sm font-medium text-slate-200">Or try a sample</h3>
+          <div class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
+            {
+              samples.map((sample) => (
+                <button
+                  type="button"
+                  class="sample-button group min-w-0 rounded-lg border border-slate-700 bg-slate-950/70 p-2 text-left text-sm font-medium text-slate-200 hover:border-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
+                  data-sample-src={sample.src}
+                  data-sample-name={sample.name}
+                  disabled
+                >
+                  <img
+                    src={sample.src}
+                    alt=""
+                    aria-hidden="true"
+                    class="mb-2 aspect-square w-full rounded-md object-cover"
+                    loading="lazy"
+                  />
+                  {sample.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <section
+        id="prediction-results"
+        class="mt-6 hidden rounded-lg border border-slate-800 bg-slate-950/70 p-4"
+        aria-labelledby="results-heading"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <h3 id="results-heading" class="text-lg font-semibold text-white">Prediction</h3>
+        <p class="mt-2 text-slate-200">
+          Top prediction:
+          <strong id="top-prediction" class="text-cyan-200"></strong>
+          (<span id="top-confidence"></span>)
+        </p>
+        <ul class="mt-4 space-y-3">
+          {
+            classes.map((className, index) => (
+              <li class="min-w-0">
+                <div class="mb-1 flex flex-wrap justify-between gap-x-3 text-sm text-slate-300">
+                  <span>{className}</span>
+                  <span data-probability-label={index}>—</span>
+                </div>
+                <div
+                  class="h-2 overflow-hidden rounded-full bg-slate-800"
+                  role="progressbar"
+                  aria-label={`${className} probability`}
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  data-probability={index}
+                >
+                  <div
+                    class="h-full rounded-full bg-cyan-300 transition-[width]"
+                    style="width: 0%"
+                    data-probability-bar={index}
+                  >
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </section>
+
+    <section aria-labelledby="what-heading">
+      <h2 id="what-heading" class="mt-12 text-2xl font-semibold tracking-tight">What it does</h2>
+      <p class="mt-4 max-w-prose leading-7 text-slate-300">
+        The model looks for visual patterns in a tomato leaf and returns probabilities for three
+        classes: Early Blight, Late Blight and Healthy.
+      </p>
+    </section>
+
+    <section aria-labelledby="training-heading">
+      <h2 id="training-heading" class="mt-12 text-2xl font-semibold tracking-tight">
+        How it was trained
+      </h2>
+      <p class="mt-4 max-w-prose leading-7 text-slate-300">
+        I trained a convolutional neural network in TensorFlow/Keras on 4,500 labelled tomato-leaf
+        images: 1,000 Early Blight, 1,909 Late Blight and 1,591 Healthy. Images were resized to
+        256 × 256, rescaled, and augmented with flips and rotations. The network uses six
+        convolution and max-pooling blocks, followed by dense layers and a three-class softmax
+        output. For this portfolio demo, the saved model weights were converted to TensorFlow.js so
+        inference can run in the browser.
+      </p>
+    </section>
+
+    <section aria-labelledby="limitations-heading">
+      <h2 id="limitations-heading" class="mt-12 text-2xl font-semibold tracking-tight">
+        Limitations
+      </h2>
+      <p class="mt-4 max-w-prose leading-7 text-slate-300">
+        This demo only recognises the three tomato-leaf classes it was trained on. Lighting,
+        background, leaf angle and diseases outside those classes can affect the result, so it is a
+        portfolio demo rather than a plant-health diagnosis.
+      </p>
+    </section>
+
+    <a
+      href="https://github.com/kshitizkafle10/plant-disease-detection-cnn"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-6 inline-flex rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+    >
+      View the project on GitHub
+    </a>
+  </article>
+
+  <script>
+    const classNames = ['Early Blight', 'Late Blight', 'Healthy'];
+    const fileInput = document.querySelector<HTMLInputElement>('#leaf-file');
+    const preview = document.querySelector<HTMLImageElement>('#leaf-preview');
+    const previewEmpty = document.querySelector<HTMLParagraphElement>('#preview-empty');
+    const classifyButton = document.querySelector<HTMLButtonElement>('#classify-button');
+    const status = document.querySelector<HTMLParagraphElement>('#demo-status');
+    const canvas = document.querySelector<HTMLCanvasElement>('#preprocess-canvas');
+    const results = document.querySelector<HTMLElement>('#prediction-results');
+    const topPrediction = document.querySelector<HTMLElement>('#top-prediction');
+    const topConfidence = document.querySelector<HTMLElement>('#top-confidence');
+    const sampleButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('.sample-button'),
+    );
+
+    if (
+      fileInput &&
+      preview &&
+      previewEmpty &&
+      classifyButton &&
+      status &&
+      canvas &&
+      results &&
+      topPrediction &&
+      topConfidence
+    ) {
+      let tf: typeof import('@tensorflow/tfjs') | null = null;
+      let model: import('@tensorflow/tfjs').GraphModel | null = null;
+      let selectedImage: HTMLImageElement | null = null;
+      let currentObjectUrl: string | null = null;
+      let predicting = false;
+
+      const setStatus = (message: string) => {
+        status.textContent = message;
+      };
+
+      const setBusy = (busy: boolean) => {
+        predicting = busy;
+        classifyButton.disabled = busy || !model || !selectedImage;
+        fileInput.disabled = busy;
+        sampleButtons.forEach((button) => {
+          button.disabled = busy || !model;
+        });
+      };
+
+      const decodeImage = async (src: string) => {
+        const image = new Image();
+        image.src = src;
+        try {
+          await image.decode();
+        } catch {
+          throw new Error('This file could not be read as an image. Choose a valid image file.');
+        }
+        return image;
+      };
+
+      const showPreview = (image: HTMLImageElement, src: string, alt: string) => {
+        selectedImage = image;
+        preview.src = src;
+        preview.alt = alt;
+        preview.classList.remove('hidden');
+        previewEmpty.classList.add('hidden');
+        results.classList.add('hidden');
+        classifyButton.disabled = !model || predicting;
+      };
+
+      const classifyImage = async () => {
+        if (!model || !tf || !selectedImage || predicting) return;
+
+        setBusy(true);
+        setStatus('Classifying…');
+        const context = canvas.getContext('2d');
+        if (!context) {
+          setBusy(false);
+          setStatus('The photo could not be prepared. Please try another image.');
+          return;
+        }
+
+        context.clearRect(0, 0, 256, 256);
+        context.drawImage(selectedImage, 0, 0, 256, 256);
+        const input = tf.tidy(() =>
+          tf.browser.fromPixels(canvas).toFloat().expandDims(0),
+        );
+        let outputTensors: import('@tensorflow/tfjs').Tensor[] = [];
+
+        try {
+          const output = model.execute(input);
+          if (output instanceof tf.Tensor) {
+            outputTensors = [output];
+          } else if (Array.isArray(output)) {
+            outputTensors = output;
+          } else if (output) {
+            outputTensors = Object.values(output);
+          }
+
+          const prediction = outputTensors[0];
+          if (!prediction) throw new Error('The model returned no prediction.');
+          const scores = Array.from(await prediction.data());
+          if (scores.length !== classNames.length || scores.some((score) => !Number.isFinite(score))) {
+            throw new Error('The model returned an invalid prediction.');
+          }
+
+          const topIndex = scores.indexOf(Math.max(...scores));
+          topPrediction.textContent = classNames[topIndex];
+          topConfidence.textContent = `${(scores[topIndex] * 100).toFixed(1)}% confidence`;
+          scores.forEach((score, index) => {
+            const percentage = Math.max(0, Math.min(100, score * 100));
+            const label = document.querySelector<HTMLElement>(
+              `[data-probability-label="${index}"]`,
+            );
+            const bar = document.querySelector<HTMLElement>(
+              `[data-probability-bar="${index}"]`,
+            );
+            const progress = document.querySelector<HTMLElement>(
+              `[data-probability="${index}"]`,
+            );
+            if (label) label.textContent = `${percentage.toFixed(1)}%`;
+            if (bar) bar.style.width = `${percentage}%`;
+            progress?.setAttribute('aria-valuenow', percentage.toFixed(1));
+          });
+          results.classList.remove('hidden');
+          setStatus('Classification complete.');
+        } catch (error) {
+          console.error('Plant disease classification failed.', error);
+          setStatus('The photo could not be classified. Please try another image.');
+        } finally {
+          input.dispose();
+          outputTensors.forEach((tensor) => tensor.dispose());
+          setBusy(false);
+        }
+      };
+
+      fileInput.addEventListener('change', async () => {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        if (file.type && !file.type.startsWith('image/')) {
+          setStatus('Choose a valid image file.');
+          fileInput.value = '';
+          return;
+        }
+
+        const objectUrl = URL.createObjectURL(file);
+        try {
+          const image = await decodeImage(objectUrl);
+          if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+          currentObjectUrl = objectUrl;
+          showPreview(image, objectUrl, 'Preview of the selected tomato leaf photo.');
+          setStatus(model ? 'Image ready. Select Classify leaf.' : 'Image ready. Loading model…');
+          classifyButton.disabled = !model;
+        } catch (error) {
+          URL.revokeObjectURL(objectUrl);
+          setStatus(
+            error instanceof Error
+              ? error.message
+              : 'This file could not be read as an image. Choose a valid image file.',
+          );
+        }
+      });
+
+      classifyButton.addEventListener('click', () => {
+        void classifyImage();
+      });
+
+      sampleButtons.forEach((button) => {
+        button.addEventListener('click', async () => {
+          const src = button.dataset.sampleSrc;
+          const name = button.dataset.sampleName;
+          if (!src || !name || predicting) return;
+          try {
+            const image = await decodeImage(src);
+            if (currentObjectUrl) {
+              URL.revokeObjectURL(currentObjectUrl);
+              currentObjectUrl = null;
+            }
+            showPreview(image, src, `${name} tomato leaf sample preview.`);
+            await classifyImage();
+          } catch (error) {
+            setStatus(
+              error instanceof Error ? error.message : 'The sample image could not be read.',
+            );
+          }
+        });
+      });
+
+      const loadModel = async () => {
+        setStatus('Loading model…');
+        try {
+          tf = await import('@tensorflow/tfjs');
+          await tf.ready();
+          model = await tf.loadGraphModel('/models/plant-disease-cnn/model.json');
+          sampleButtons.forEach((button) => {
+            button.disabled = false;
+          });
+          classifyButton.disabled = !selectedImage;
+          setStatus('Model ready. Choose a photo or try a sample.');
+        } catch (error) {
+          console.error('Plant disease model failed to load.', error);
+          setStatus('The model could not be loaded. Please refresh the page and try again.');
+          sampleButtons.forEach((button) => {
+            button.disabled = true;
+          });
+        }
+      };
+
+      void loadModel();
+    }
+  </script>
+</SiteLayout>

@@ -29,3 +29,4 @@
 - 2026-12-25: Updated website project wording to describe projects without AI-assistance claims, added Muse to the forecaster tools and About Skills, and retained Currently learning on Home.
 - 2026-12-25: Replaced Muse with GitHub co-pilot in the forecaster tools and About Skills.
 - 2026-12-26: Added the original uncropped Namaste Nepal Figma-interface and localhost React-page screenshots as professional-experience proof, with a Home/Work project card, dedicated case-study page and About Experience link. Corrected the full tool name to Muse on Home and About; made no backend, production-user or metrics claims.
+- 2026-12-26: Converted the saved Plant Disease CNN with the official TensorFlow.js converter to a graph model and verified one sample from each class. The browser-only demo classifies tomato leaves as Early Blight, Late Blight or Healthy, includes sample images, and sends no photos to a server; no accuracy-percentage or diagnosis claim was added.
