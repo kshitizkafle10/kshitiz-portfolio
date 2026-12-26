@@ -30,3 +30,4 @@
 - 2026-12-22: Placed Currently learning at the bottom of Home, after the Projects list.
 - 2026-12-25: Removed AI-assistance wording from project descriptions and added Muse to the forecaster label and About Skills.
 - 2026-12-25: Replaced Muse with GitHub co-pilot in the forecaster label and About Skills.
+- 2026-12-26: Added the original uncropped Namaste Nepal Figma-interface and localhost React-page screenshots as professional-experience proof; listed the HR system on Home and Work with a dedicated case study and linked About Experience to it. Corrected the full tool name to Muse on Home and About; added no backend, production-user or metrics claims.

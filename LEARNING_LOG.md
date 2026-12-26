@@ -28,3 +28,4 @@
 - 2026-12-22: Moved Currently learning to the bottom of Home, after the Projects list.
 - 2026-12-25: Updated website project wording to describe projects without AI-assistance claims, added Muse to the forecaster tools and About Skills, and retained Currently learning on Home.
 - 2026-12-25: Replaced Muse with GitHub co-pilot in the forecaster tools and About Skills.
+- 2026-12-26: Added the original uncropped Namaste Nepal Figma-interface and localhost React-page screenshots as professional-experience proof, with a Home/Work project card, dedicated case-study page and About Experience link. Corrected the full tool name to Muse on Home and About; made no backend, production-user or metrics claims.

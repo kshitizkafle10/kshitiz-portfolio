@@ -1,0 +1,97 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Namaste Nepal HR System | Kshitiz Kafle"
+  description="Figma design and responsive React employee-management interface built during my React Developer Intern role at Namaste Nepal."
+>
+  <article class="mx-auto max-w-3xl">
+    <a
+      href="/#projects-heading"
+      class="inline-flex rounded-sm font-medium text-cyan-300 underline decoration-cyan-700 underline-offset-4 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+    >
+      ← Back to Projects
+    </a>
+
+    <h1 class="mt-6 text-4xl font-bold tracking-tight">Namaste Nepal HR system</h1>
+    <p class="mt-4 max-w-prose leading-7 text-slate-300">
+      During my React Developer Intern role at Namaste Nepal (December 2019–April 2020), I designed
+      an employee-management interface in Figma and built the responsive React page from that
+      design.
+    </p>
+
+    <section aria-labelledby="figma-heading">
+      <h2 id="figma-heading" class="mt-12 text-2xl font-semibold tracking-tight">1. Figma design</h2>
+      <p class="mt-4 max-w-prose leading-7 text-slate-300">
+        I first planned the employee-add screen in Figma: sidebar navigation, the employee details
+        form, profile/logout area and photo selection.
+      </p>
+      <figure class="mt-6">
+        <a href="/images/namaste-nepal-figma-design.png">
+          <img
+            src="/images/namaste-nepal-figma-design.png"
+            alt="Original screenshot of my Namaste Nepal employee-add design open in Figma, showing the Figma interface, layers, sidebar navigation, employee fields and photo selection."
+            width="1361"
+            height="681"
+            loading="lazy"
+            class="h-auto w-full rounded-xl border border-slate-800"
+          />
+        </a>
+        <figcaption class="mt-2 text-sm text-slate-400">
+          Original Figma screenshot of the employee-add design.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="react-heading">
+      <h2 id="react-heading" class="mt-12 text-2xl font-semibold tracking-tight">
+        2. Responsive React build
+      </h2>
+      <p class="mt-4 max-w-prose leading-7 text-slate-300">
+        I then built the design as a responsive React page. The finished screen includes employee
+        search, Employee, Staff, Hosting and Support navigation, structured employee fields,
+        dropdowns and a photo-upload preview.
+      </p>
+      <figure class="mt-6">
+        <a href="/images/namaste-nepal-react-page.png">
+          <img
+            src="/images/namaste-nepal-react-page.png"
+            alt="Original browser screenshot of my responsive React employee-add page running at localhost:3000, showing employee navigation, a structured employee form and photo-upload preview."
+            width="1366"
+            height="767"
+            loading="lazy"
+            class="h-auto w-full rounded-xl border border-slate-800"
+          />
+        </a>
+        <figcaption class="mt-2 text-sm text-slate-400">
+          Original browser screenshot of the responsive React page running locally, with photo-upload
+          preview.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="built-heading">
+      <h2 id="built-heading" class="mt-12 text-2xl font-semibold tracking-tight">What I built</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-6 leading-7 text-slate-300">
+        <li>
+          Employee-add form for name, username, gender, date of birth, phone, email, local address,
+          nationality and position.
+        </li>
+        <li>Sidebar navigation for Employee, Staff, Hosting and Support, with employee search.</li>
+        <li>Dropdown fields for gender and position.</li>
+        <li>Photo selection with an uploaded-image preview.</li>
+        <li>Responsive layout that keeps the form and photo upload clear at different screen widths.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="shows-heading">
+      <h2 id="shows-heading" class="mt-12 text-2xl font-semibold tracking-tight">What this shows</h2>
+      <p class="mt-4 max-w-prose leading-7 text-slate-300">
+        This project shows my design-to-code workflow: planning an interface in Figma, turning it
+        into a responsive React page, and building structured forms and navigation for a real
+        workplace system.
+      </p>
+    </section>
+  </article>
+</SiteLayout>
