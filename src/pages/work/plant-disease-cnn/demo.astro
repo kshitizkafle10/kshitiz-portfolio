@@ -162,41 +162,6 @@ const classes = ['Early Blight', 'Late Blight', 'Healthy'];
       </section>
     </section>
 
-    <section aria-labelledby="why-heading">
-      <h2 id="why-heading" class="mt-12 text-2xl font-semibold tracking-tight">Why I built it</h2>
-      <p class="mt-4 max-w-prose leading-7 text-slate-300">
-        This was originally my final-year project. The trained model and its FastAPI backend
-        originally ran only on localhost, so other people could not try it. I cloned the original
-        GitHub repository, converted the saved TensorFlow model into a TensorFlow.js graph model,
-        verified the converted model against Early Blight, Late Blight and Healthy samples, and
-        deployed it to my portfolio. The CNN now runs directly in the visitor’s browser, without a
-        Python backend or server-side image upload. I recorded and shared the complete conversion
-        and deployment process in a post on my LinkedIn.
-      </p>
-    </section>
-
-    <section aria-labelledby="what-heading">
-      <h2 id="what-heading" class="mt-12 text-2xl font-semibold tracking-tight">What it does</h2>
-      <p class="mt-4 max-w-prose leading-7 text-slate-300">
-        The model looks for visual patterns in a tomato leaf and returns probabilities for three
-        classes: Early Blight, Late Blight and Healthy.
-      </p>
-    </section>
-
-    <section aria-labelledby="training-heading">
-      <h2 id="training-heading" class="mt-12 text-2xl font-semibold tracking-tight">
-        How it was trained
-      </h2>
-      <p class="mt-4 max-w-prose leading-7 text-slate-300">
-        I trained a convolutional neural network in TensorFlow/Keras on 4,500 labelled tomato-leaf
-        images from Kaggle: 1,000 Early Blight, 1,909 Late Blight and 1,591 Healthy. Images were
-        resized to 256 × 256, rescaled, and augmented with flips and rotations. The network uses six
-        convolution and max-pooling blocks, followed by dense layers and a three-class softmax
-        output. For this portfolio demo, the saved model weights were converted to TensorFlow.js so
-        inference can run in the browser.
-      </p>
-    </section>
-
     <section aria-labelledby="applications-heading">
       <h2 id="applications-heading" class="mt-12 text-2xl font-semibold tracking-tight">
         Real-world applications of this technique
@@ -232,6 +197,41 @@ const classes = ['Early Blight', 'Late Blight', 'Healthy'];
       </ul>
       <p class="mt-4 max-w-prose leading-7 text-slate-300">
         Running inference locally reduces delays, bandwidth use and server uploads.
+      </p>
+    </section>
+
+    <section aria-labelledby="why-heading">
+      <h2 id="why-heading" class="mt-12 text-2xl font-semibold tracking-tight">Why I built it</h2>
+      <p class="mt-4 max-w-prose leading-7 text-slate-300">
+        This was originally my final-year project. The trained model and its FastAPI backend
+        originally ran only on localhost, so other people could not try it. I cloned the original
+        GitHub repository, converted the saved TensorFlow model into a TensorFlow.js graph model,
+        verified the converted model against Early Blight, Late Blight and Healthy samples, and
+        deployed it to my portfolio. The CNN now runs directly in the visitor’s browser, without a
+        Python backend or server-side image upload. I recorded and shared the complete conversion
+        and deployment process in a post on my LinkedIn.
+      </p>
+    </section>
+
+    <section aria-labelledby="what-heading">
+      <h2 id="what-heading" class="mt-12 text-2xl font-semibold tracking-tight">What it does</h2>
+      <p class="mt-4 max-w-prose leading-7 text-slate-300">
+        The model looks for visual patterns in a tomato leaf and returns probabilities for three
+        classes: Early Blight, Late Blight and Healthy.
+      </p>
+    </section>
+
+    <section aria-labelledby="training-heading">
+      <h2 id="training-heading" class="mt-12 text-2xl font-semibold tracking-tight">
+        How it was trained
+      </h2>
+      <p class="mt-4 max-w-prose leading-7 text-slate-300">
+        I trained a convolutional neural network in TensorFlow/Keras on 4,500 labelled tomato-leaf
+        images from Kaggle: 1,000 Early Blight, 1,909 Late Blight and 1,591 Healthy. Images were
+        resized to 256 × 256, rescaled, and augmented with flips and rotations. The network uses six
+        convolution and max-pooling blocks, followed by dense layers and a three-class softmax
+        output. For this portfolio demo, the saved model weights were converted to TensorFlow.js so
+        inference can run in the browser.
       </p>
     </section>
 
