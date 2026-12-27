@@ -93,7 +93,7 @@ const classes = ['Early Blight', 'Late Blight', 'Healthy'];
 
         <div class="min-w-0">
           <h3 class="text-sm font-medium text-slate-200">Or try a sample</h3>
-          <div class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
+          <div class="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
             {
               samples.map((sample) => (
                 <button
@@ -162,6 +162,89 @@ const classes = ['Early Blight', 'Late Blight', 'Healthy'];
       </section>
     </section>
 
+    <section class="mt-4 rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+      <div role="tablist" aria-label="Project explanation" class="flex flex-wrap gap-1">
+        <button
+          type="button"
+          id="plant-tab-why"
+          role="tab"
+          aria-selected="true"
+          aria-controls="plant-panel-why"
+          tabindex="0"
+          data-explanation-tab
+          class="rounded-md border border-cyan-400 bg-cyan-950/60 px-3 py-1.5 text-sm font-medium text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+        >
+          Why I built it
+        </button>
+        <button
+          type="button"
+          id="plant-tab-training"
+          role="tab"
+          aria-selected="false"
+          aria-controls="plant-panel-training"
+          tabindex="-1"
+          data-explanation-tab
+          class="rounded-md border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-sm font-medium text-slate-300 hover:border-slate-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+        >
+          How it was trained
+        </button>
+        <button
+          type="button"
+          id="plant-tab-limitations"
+          role="tab"
+          aria-selected="false"
+          aria-controls="plant-panel-limitations"
+          tabindex="-1"
+          data-explanation-tab
+          class="rounded-md border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-sm font-medium text-slate-300 hover:border-slate-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+        >
+          Limitations
+        </button>
+      </div>
+      <div
+        id="plant-panel-why"
+        role="tabpanel"
+        aria-labelledby="plant-tab-why"
+        tabindex="0"
+        class="mt-2 text-sm leading-5 text-slate-300"
+      >
+        This was originally my final-year project. The trained model and its FastAPI backend
+        originally ran only on localhost, so other people could not try it. I cloned the original
+        GitHub repository, converted the saved TensorFlow model into a TensorFlow.js graph model,
+        verified the converted model against Early Blight, Late Blight and Healthy samples, and
+        deployed it to my portfolio. The CNN now runs directly in the visitor’s browser, without a
+        Python backend or server-side image upload. I recorded and shared the complete conversion
+        and deployment process in a post on my LinkedIn.
+      </div>
+      <div
+        id="plant-panel-training"
+        role="tabpanel"
+        aria-labelledby="plant-tab-training"
+        tabindex="0"
+        class="mt-2 text-sm leading-5 text-slate-300"
+        hidden
+      >
+        I trained a convolutional neural network in TensorFlow/Keras on 4,500 labelled tomato-leaf
+        images from Kaggle: 1,000 Early Blight, 1,909 Late Blight and 1,591 Healthy. Images were
+        resized to 256 × 256, rescaled, and augmented with flips and rotations. The network uses six
+        convolution and max-pooling blocks, followed by dense layers and a three-class softmax
+        output. For this portfolio demo, the saved model weights were converted to TensorFlow.js so
+        inference can run in the browser.
+      </div>
+      <div
+        id="plant-panel-limitations"
+        role="tabpanel"
+        aria-labelledby="plant-tab-limitations"
+        tabindex="0"
+        class="mt-2 text-sm leading-5 text-slate-300"
+        hidden
+      >
+        This demo only recognises the three tomato-leaf classes it was trained on. Lighting,
+        background, leaf angle and diseases outside those classes can affect the result, so it is a
+        portfolio demo rather than a plant-health diagnosis.
+      </div>
+    </section>
+
     <section aria-labelledby="applications-heading">
       <h2 id="applications-heading" class="mt-12 text-2xl font-semibold tracking-tight">
         Real-world applications of this technique
@@ -200,52 +283,6 @@ const classes = ['Early Blight', 'Late Blight', 'Healthy'];
       </p>
     </section>
 
-    <section aria-labelledby="why-heading">
-      <h2 id="why-heading" class="mt-12 text-2xl font-semibold tracking-tight">Why I built it</h2>
-      <p class="mt-4 max-w-prose leading-7 text-slate-300">
-        This was originally my final-year project. The trained model and its FastAPI backend
-        originally ran only on localhost, so other people could not try it. I cloned the original
-        GitHub repository, converted the saved TensorFlow model into a TensorFlow.js graph model,
-        verified the converted model against Early Blight, Late Blight and Healthy samples, and
-        deployed it to my portfolio. The CNN now runs directly in the visitor’s browser, without a
-        Python backend or server-side image upload. I recorded and shared the complete conversion
-        and deployment process in a post on my LinkedIn.
-      </p>
-    </section>
-
-    <section aria-labelledby="what-heading">
-      <h2 id="what-heading" class="mt-12 text-2xl font-semibold tracking-tight">What it does</h2>
-      <p class="mt-4 max-w-prose leading-7 text-slate-300">
-        The model looks for visual patterns in a tomato leaf and returns probabilities for three
-        classes: Early Blight, Late Blight and Healthy.
-      </p>
-    </section>
-
-    <section aria-labelledby="training-heading">
-      <h2 id="training-heading" class="mt-12 text-2xl font-semibold tracking-tight">
-        How it was trained
-      </h2>
-      <p class="mt-4 max-w-prose leading-7 text-slate-300">
-        I trained a convolutional neural network in TensorFlow/Keras on 4,500 labelled tomato-leaf
-        images from Kaggle: 1,000 Early Blight, 1,909 Late Blight and 1,591 Healthy. Images were
-        resized to 256 × 256, rescaled, and augmented with flips and rotations. The network uses six
-        convolution and max-pooling blocks, followed by dense layers and a three-class softmax
-        output. For this portfolio demo, the saved model weights were converted to TensorFlow.js so
-        inference can run in the browser.
-      </p>
-    </section>
-
-    <section aria-labelledby="limitations-heading">
-      <h2 id="limitations-heading" class="mt-12 text-2xl font-semibold tracking-tight">
-        Limitations
-      </h2>
-      <p class="mt-4 max-w-prose leading-7 text-slate-300">
-        This demo only recognises the three tomato-leaf classes it was trained on. Lighting,
-        background, leaf angle and diseases outside those classes can affect the result, so it is a
-        portfolio demo rather than a plant-health diagnosis.
-      </p>
-    </section>
-
     <a
       href="https://github.com/kshitizkafle10/plant-disease-detection-cnn"
       target="_blank"
@@ -258,6 +295,12 @@ const classes = ['Early Blight', 'Late Blight', 'Healthy'];
 
   <script>
     const classNames = ['Early Blight', 'Late Blight', 'Healthy'];
+    const explanationTabs = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[role="tab"][data-explanation-tab]'),
+    );
+    const explanationPanels = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="tabpanel"]'),
+    );
     const fileInput = document.querySelector<HTMLInputElement>('#leaf-file');
     const preview = document.querySelector<HTMLImageElement>('#leaf-preview');
     const previewEmpty = document.querySelector<HTMLParagraphElement>('#preview-empty');
@@ -270,6 +313,57 @@ const classes = ['Early Blight', 'Late Blight', 'Healthy'];
     const sampleButtons = Array.from(
       document.querySelectorAll<HTMLButtonElement>('.sample-button'),
     );
+
+    if (explanationTabs.length !== 3 || explanationPanels.length !== 3) {
+      throw new Error('Plant disease explanation tabs could not be initialized.');
+    }
+
+    const setExplanationTab = (selectedTab: HTMLButtonElement, moveFocus = false) => {
+      const selectedPanelId = selectedTab.getAttribute('aria-controls');
+      if (!selectedPanelId || !explanationPanels.some((panel) => panel.id === selectedPanelId)) {
+        throw new Error('The selected explanation tab has no matching panel.');
+      }
+
+      explanationTabs.forEach((tab) => {
+        const selected = tab === selectedTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        tab.classList.toggle('border-cyan-400', selected);
+        tab.classList.toggle('bg-cyan-950/60', selected);
+        tab.classList.toggle('text-cyan-100', selected);
+        tab.classList.toggle('border-slate-700', !selected);
+        tab.classList.toggle('bg-slate-950/60', !selected);
+        tab.classList.toggle('text-slate-300', !selected);
+      });
+
+      explanationPanels.forEach((panel) => {
+        panel.hidden = panel.id !== selectedPanelId;
+      });
+
+      if (moveFocus) selectedTab.focus();
+    };
+
+    explanationTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => setExplanationTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        let nextIndex: number | undefined;
+        if (event.key === 'ArrowRight') {
+          nextIndex = (index + 1) % explanationTabs.length;
+        } else if (event.key === 'ArrowLeft') {
+          nextIndex = (index - 1 + explanationTabs.length) % explanationTabs.length;
+        } else if (event.key === 'Home') {
+          nextIndex = 0;
+        } else if (event.key === 'End') {
+          nextIndex = explanationTabs.length - 1;
+        }
+
+        const nextTab = nextIndex === undefined ? undefined : explanationTabs[nextIndex];
+        if (nextTab) {
+          event.preventDefault();
+          setExplanationTab(nextTab, true);
+        }
+      });
+    });
 
     if (
       fileInput &&
